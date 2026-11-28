@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博雅汉语1 – Ôn tập Đọc hiểu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<style>
+:root{--kai:"Kaiti SC","STKaiti","KaiTi","KaiTi_GB2312","楷体","BiauKai","DFKai-SB","AR PL UKai CN",var(--kai);--red:#4A8B3F;--red2:#33692B;--gold:#B5D69A;--ink:#222B1E;--paper:#F1F6E6;--card:#FFFFFF;--bamboo:#8A5A1E;--mute:#68725C}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;font-size:22px;line-height:1.55;color:var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.han,.hz{font-family:var(--kai)}
+header{display:flex;align-items:center;gap:14px;padding:10px 22px;background:var(--red);color:#fff;border-bottom:4px solid var(--gold)}
+header svg{width:48px;height:48px;flex:none}
+header b{font-size:26px}
+header .r{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:20px}
+header button{font:inherit;font-size:20px;background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:10px;padding:2px 12px;cursor:pointer}
+.tabs{display:flex;gap:10px;padding:10px 22px;background:#E5F0D2;border-bottom:3px solid var(--gold);flex-wrap:wrap}
+.tabs button{font:inherit;font-size:22px;font-weight:700;background:#fff;color:var(--red);border:2px solid var(--gold);border-radius:28px;padding:6px 22px;cursor:pointer;transition:background .35s ease,color .35s ease}
+.tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.tabs button .han{font-weight:900}
+main{flex:1;min-height:0;overflow-y:auto;padding:22px 4vw 40px;position:relative}
+.pane{display:none}
+.pane.on{display:block;animation:fi .5s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+h2{font-family:var(--kai);font-size:40px;margin:0 0 4px;color:var(--red)}
+h2 small{font-family:"Be Vietnam Pro",sans-serif;font-size:24px;color:var(--mute);font-weight:500;margin-left:10px}
+h3{margin:0 0 8px;font-size:28px;color:var(--red2)}
+.hint{font-size:21px;color:var(--mute);margin:0 0 14px}
+.tb{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.btn,button.rv{font:inherit;font-size:20px;font-weight:700;background:var(--red);color:#fff;border:0;border-radius:24px;padding:6px 20px;cursor:pointer;transition:background .35s ease}
+.btn:hover,button.rv:hover{background:var(--red2)}
+.btn.alt{background:#fff;color:var(--red);border:2px solid var(--red)}
+.pane.py .btn-py,.pane.tr .btn-tr{background:var(--bamboo);color:#fff;border-color:var(--bamboo)}
+.box{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:18px 26px;margin-bottom:22px}
+.pass .ln{margin:0 0 14px;font-size:38px;line-height:2.1;font-family:var(--kai);font-weight:500}
+.pass.dlg .ln{margin:0 0 6px}
+.t{cursor:pointer;border-radius:6px;transition:background .25s ease}
+.t .hz{border-bottom:2px dotted rgba(74,139,63,.55)}
+.t:hover{background:#DDECC6}
+.t.sel{background:#C9E2AE}
+rt{font-family:"Be Vietnam Pro",sans-serif;font-size:20px;font-weight:700;color:var(--bamboo);letter-spacing:0}
+.pane:not(.py) rt{display:none}
+.trans{display:none;font-size:24px;line-height:1.7;color:var(--ink);background:#EEF5DF}
+.pane.tr .trans{display:block;animation:fi .5s ease both}
+.trans p{margin:0 0 8px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.vc{background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:10px 16px}
+.vc .z{font-family:var(--kai);font-size:34px;font-weight:700;color:var(--red);line-height:1.3}
+.vc .p{font-size:22px;color:var(--bamboo);font-weight:700}
+.vc .v{font-size:22px}
+.ex{margin-top:26px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.score{font-size:24px;font-weight:700;color:var(--bamboo)}
+.it{background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:12px 20px;margin-bottom:14px}
+.it .q{font-family:var(--kai);font-size:32px;line-height:2;margin-bottom:6px}
+.it .q b{font-family:"Be Vietnam Pro",sans-serif;color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.opt{font:inherit;font-family:var(--kai);font-size:30px;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:8px 16px;cursor:pointer;transition:background .4s ease,border-color .4s ease}
+.opt .ps{display:none;font-family:"Be Vietnam Pro",sans-serif;font-size:20px;color:var(--mute);margin-top:2px}
+.opt .ps i{color:var(--bamboo);font-style:normal;font-weight:700}
+.it:not(.done) .opt:hover{background:#DDECC6;border-color:var(--red)}
+.it.done .opt{cursor:default}
+.it.done .opt .ps{display:block}
+.opt.ok{background:#CDEFD9;border-color:#2E9E6B}
+.opt.bad{background:#F8D2D2;border-color:#D9534F}
+.ans{opacity:0;max-height:0;overflow:hidden;margin-top:0;padding:0 16px;background:#EEF5DF;border-radius:10px;font-size:22px;transition:opacity .5s ease,max-height .5s ease,padding .5s ease,margin .5s ease}
+.ans.show{opacity:1;max-height:600px;padding:10px 16px;margin-top:8px}
+.ans.good{background:#D9F2E3}.ans.badc{background:#FBE0E0}
+.ans .a{font-family:var(--kai);font-size:32px;line-height:2}
+.ans .v{color:var(--mute);font-style:italic}
+.blank{display:inline-block;min-width:120px;border-bottom:4px solid var(--red);text-align:center;color:var(--red)}
+#wp{position:fixed;left:0;top:0;z-index:40;background:#fff;border:3px solid var(--red);border-radius:14px;box-shadow:0 8px 22px rgba(34,43,30,.28);padding:8px 12px;display:flex;align-items:center;gap:12px;max-width:min(430px,92vw);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+#wp.on{opacity:1;visibility:visible}
+#wp::before{content:"";position:absolute;left:var(--ax,30px);top:-12px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom:11px solid var(--red)}
+#wp.up::before{top:auto;bottom:-12px;border:9px solid transparent;border-bottom:0;border-top:11px solid var(--red)}
+#wp .big{font-family:var(--kai);font-size:38px;font-weight:700;color:var(--red);line-height:1.2}
+#wp .py{font-size:24px;font-weight:700;color:var(--bamboo);line-height:1.3}
+#wp .vi{font-size:21px;font-weight:600;line-height:1.3}
+#wp .x{display:flex;flex-direction:column;gap:6px;margin-left:4px}
+#wp .x button{font:inherit;font-size:17px;background:#fff;border:2px solid var(--gold);border-radius:50%;width:36px;height:36px;padding:0;cursor:pointer}
+#wp .x button:hover{border-color:var(--red)}
+
+#stk{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#stk .bl,#stk .br{position:absolute;top:0;height:100%;width:auto;opacity:.5}
+#stk .bl{left:-14px}
+#stk .br{right:-14px;transform:scaleX(-1)}
+#stk .pd{position:absolute;opacity:.9;animation:fi 1.2s ease both}
+header,.tabs,main,footer{position:relative;z-index:1}
+.stk-h{background:#fff;border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 3px #B5D69A;overflow:hidden}
+.stk-h svg{width:50px;height:44px}
+.stt svg{width:34px;height:30px;vertical-align:-8px;margin-right:2px}
+h2 .st svg{width:84px;height:92px;vertical-align:-24px;margin-right:6px}
+h3 .fi svg{width:44px;height:38px;vertical-align:-10px;margin-right:6px}
+.pass{position:relative;margin-top:50px;border-style:dashed;border-width:3px}
+.pass .corner{position:absolute;right:18px;top:-86px;width:100px;height:104px;pointer-events:none}
+.pass .corner svg{width:100%;height:100%}
+.vc::before{content:"🎍";float:right;font-size:22px;opacity:.8}
+.ans .fb svg{width:38px;height:32px;vertical-align:-9px;margin-right:4px}
+footer{padding:6px 22px;background:#E5F0D2;border-top:3px solid var(--gold);font-size:18px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<header>
+<span class="stk-h" id="hlogo"></span>
+<b class="han">博雅汉语1</b><b>· Ôn tập Đọc hiểu</b>
+<span class="r"><span>Bấm vào chữ Hán để xem pinyin và nghĩa 🐾</span><button id="fs" title="Toàn màn hình">⛶</button></span>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<div id="stk"></div>
+<main id="main"></main>
+<div id="wp"><div class="big han" id="wh"></div><div><div class="py" id="wpy"></div><div class="vi" id="wvi"></div></div><div class="x"><button id="wsp" title="Nghe đọc">🔊</button><button id="wcl" title="Đóng">✕</button></div></div>
+<footer>←  → chuyển bài đọc · Esc đóng khung từ · Giáo trình 博雅汉语 · Trung tâm Hoài Phương</footer>
+
+<script>
+/*DATA*/
+const L={
+"大卫":["Dàwèi","David (tên người)"],"玛丽":["Mǎlì","Mary (tên người)"],"张红":["Zhāng Hóng","Trương Hồng (tên người)"],"李军":["Lǐ Jūn","Lý Quân (tên người)"],"小美":["Xiǎoměi","Tiểu Mỹ (tên người)"],
+"昨天":["zuótiān","hôm qua"],"今天":["jīntiān","hôm nay"],"明天":["míngtiān","ngày mai"],"前天":["qiántiān","hôm kia"],"晚上":["wǎnshang","buổi tối"],"早上":["zǎoshang","buổi sáng"],"第二天":["dì-èr tiān","ngày hôm sau"],
+"参加":["cānjiā","tham gia"],"了":["le","đã (trợ từ chỉ hoàn thành / thay đổi)"],"一个":["yí ge","một (cái, người)"],"中国":["Zhōngguó","Trung Quốc"],"越南":["Yuènán","Việt Nam"],"朋友":["péngyou","bạn bè"],
+"的":["de","của (trợ từ kết cấu)"],"聚会":["jùhuì","buổi tụ họp, liên hoan"],"他们":["tāmen","họ, bọn họ"],"非常":["fēicháng","rất, vô cùng"],"热情":["rèqíng","nhiệt tình"],"不停":["bùtíng","không ngừng, liên tục"],
+"地":["de","một cách (trợ từ: tính/phó từ + 地 + động từ)"],"给":["gěi","cho, đưa cho"],"他":["tā","anh ấy"],"她":["tā","cô ấy"],"倒酒":["dào jiǔ","rót rượu"],"结果":["jiéguǒ","kết quả là"],
+"喝":["hē","uống"],"半斤":["bàn jīn","nửa cân"],"一斤":["yì jīn","một cân"],"白酒":["báijiǔ","rượu trắng"],"醉":["zuì","say"],"也":["yě","cũng"],"吐":["tù","nôn, ói"],
+"发现":["fāxiàn","phát hiện"],"没":["méi","không, chưa"],"没有":["méiyǒu","không có, không, chưa"],"去":["qù","đi"],"上课":["shàngkè","lên lớp, đi học"],"脸色":["liǎnsè","sắc mặt"],"不":["bù","không"],"好":["hǎo","tốt, khỏe"],
+"说":["shuō","nói"],"是":["shì","là"],"因为":["yīnwèi","bởi vì"],"喝多":["hē duō","uống nhiều"],"酒":["jiǔ","rượu"],"头":["tóu","đầu"],"很":["hěn","rất"],"疼":["téng","đau"],
+"让":["ràng","bảo, để cho, khiến"],"好好儿":["hǎohāor","cho tử tế, cho thật tốt"],"休息":["xiūxi","nghỉ ngơi"],"帮":["bāng","giúp"],"向":["xiàng","hướng về, với (ai)"],"老师":["lǎoshī","giáo viên, thầy/cô"],
+"请一天假":["qǐng yì tiān jià","xin nghỉ một ngày"],"感到":["gǎndào","cảm thấy"],"头疼":["tóuténg","đau đầu"],"熬夜":["áoyè","thức khuya"],"一天":["yì tiān","một ngày"],"请":["qǐng","xin; mời"],"假":["jià","kỳ nghỉ, nghỉ phép"],"请假":["qǐngjià","xin nghỉ phép"],
+"不能":["bù néng","không thể"],"来":["lái","đến"],"感冒":["gǎnmào","cảm (cúm), bị cảm"],"发烧":["fāshāo","sốt"],"还":["hái","còn, vẫn, lại"],"有点儿":["yǒudiǎnr","hơi, một chút"],"咳嗽":["késou","ho"],
+"看":["kàn","xem, nhìn; 我看…: tôi thấy…"],"一场":["yì chǎng","một trận, một cơn"],"足球":["zúqiú","bóng đá"],"比赛":["bǐsài","trận đấu, thi đấu"],"回来":["huílai","trở về"],"时候":["shíhou","lúc, khi"],
+"下":["xià","rơi, xuống (mưa); dưới, sau"],"大雨":["dàyǔ","mưa to"],"但":["dàn","nhưng"],"带":["dài","mang, đem theo"],"伞":["sǎn","cái ô, cái dù"],"所以":["suǒyǐ","cho nên"],"医院":["yīyuàn","bệnh viện"],"看病":["kànbìng","khám bệnh"],
+"大夫":["dàifu","bác sĩ"],"开了药":["kāi le yào","đã kê thuốc"],"打了一针":["dǎ le yì zhēn","đã tiêm một mũi"],"最好":["zuìhǎo","tốt nhất là"],"为了":["wèile","để, vì"],"写了":["xiě le","đã viết"],"一张":["yì zhāng","một tờ, một tấm"],
+"请假条":["qǐngjià tiáo","đơn xin nghỉ"],"希望":["xīwàng","hy vọng, mong"],"批准":["pīzhǔn","phê chuẩn, chấp thuận"],"批评":["pīpíng","phê bình, chê trách"],"评论":["pínglùn","bình luận"],
+"为什么":["wèishénme","tại sao"],"得":["dé","mắc, bị (bệnh); được"],"医生":["yīshēng","bác sĩ"],"做":["zuò","làm, nấu"],"什么":["shénme","cái gì"],"后":["hòu","sau"],"谁":["shéi","ai"],"几天":["jǐ tiān","mấy ngày"],
+"我":["wǒ","tôi, mình"],"你":["nǐ","bạn, cậu"],"对不起":["duìbuqǐ","xin lỗi"],"迟到":["chídào","đến muộn"],"没关系":["méi guānxi","không sao đâu"],"路上":["lùshang","trên đường"],"堵车":["dǔchē","tắc đường"],
+"吗":["ma","(trợ từ nghi vấn) không?"],"自行车":["zìxíngchē","xe đạp"],"坏":["huài","hỏng, xấu"],"轮胎":["lúntāi","lốp xe"],"破":["pò","rách, thủng, vỡ"],"真":["zhēn","thật, thật là"],"倒霉":["dǎoméi","xui xẻo, đen đủi"],
+"等":["děng","đợi, chờ"],"多长时间":["duō cháng shíjiān","bao lâu"],"大概":["dàgài","khoảng, đại khái"],"三十":["sānshí","ba mươi"],"分钟":["fēnzhōng","phút"],"吧":["ba","nhé, thôi (trợ từ làm câu mềm đi)"],
+"着急":["zháojí","sốt ruột, lo lắng"],"没事儿":["méishìr","không sao"],"对了":["duìle","à này, nhân tiện (đổi chủ đề)"],"用":["yòng","dùng, bằng"],"汉语":["Hànyǔ","tiếng Hán, tiếng Trung"],"写":["xiě","viết"],
+"作文":["zuòwén","bài văn"],"不错":["búcuò","khá tốt, không tệ"],"谢谢":["xièxie","cảm ơn"],"不过":["búguò","nhưng, có điều"],"口语":["kǒuyǔ","khẩu ngữ, kỹ năng nói"],"不行":["bù xíng","không được, chưa ổn"],
+"挺":["tǐng","khá, rất (khẩu ngữ)"],"学":["xué","học"],"从":["cóng","từ"],"初中":["chūzhōng","trung học cơ sở"],"开始":["kāishǐ","bắt đầu"],"学习":["xuéxí","học tập"],"已经":["yǐjīng","đã"],"十年":["shí nián","mười năm"],
+"下学期":["xiàxuéqī","học kỳ sau"],"在":["zài","ở, tại; đang"],"北京":["Běijīng","Bắc Kinh"],"当然啦":["dāngrán la","đương nhiên rồi"],"打算":["dǎsuàn","dự định"],"两年":["liǎng nián","hai năm"],"呢":["ne","(trợ từ nhấn mạnh ngữ khí)"],
+"觉得":["juéde","cảm thấy, thấy rằng"],"怎么样":["zěnmeyàng","thế nào"],"多久":["duōjiǔ","bao lâu"],"哪里":["nǎlǐ","ở đâu"],
+"打电话":["dǎ diànhuà","gọi điện thoại"],"告诉":["gàosu","nói cho biết, bảo"],"二十三岁":["èrshísān suì","23 tuổi"],"生日":["shēngrì","sinh nhật"],"宿舍":["sùshè","ký túc xá"],"正在":["zhèngzài","đang"],
+"很多":["hěn duō","rất nhiều"],"好吃":["hǎochī","ngon"],"菜":["cài","món ăn, rau"],"还有":["hái yǒu","còn có"],"蛋糕":["dàngāo","bánh kem, bánh ngọt"],"和":["hé","và"],"葡萄酒":["pútaojiǔ","rượu vang"],
+"想":["xiǎng","muốn; nghĩ"],"家":["jiā","nhà"],"玩":["wán","chơi"],"吃完":["chī wán","ăn xong"],"饭":["fàn","cơm, bữa ăn"],"唱卡拉OK":["chàng kǎlā OK","hát karaoke"],"可是":["kěshì","nhưng"],"刚":["gāng","vừa mới"],
+"打球":["dǎ qiú","chơi bóng"],"食堂":["shítáng","nhà ăn (căng tin)"],"吃":["chī","ăn"],"饺子":["jiǎozi","sủi cảo"],"早点":["zǎodiǎn","sớm một chút"],"要":["yào","muốn, sẽ, phải"],"跟":["gēn","cùng với, theo"],
+"美术馆":["měishùguǎn","bảo tàng mỹ thuật"],"展览":["zhǎnlǎn","triển lãm"],"一起":["yìqǐ","cùng nhau"],"约好":["yuēhǎo","đã hẹn"],"八点半":["bā diǎn bàn","tám giờ rưỡi"],"在":["zài","ở, tại; đang"],"门口":["ménkǒu","cửa, cổng"],
+"见面":["jiànmiàn","gặp mặt"],"电影":["diànyǐng","phim, điện ảnh"]
+};
+
+const KINDS=['wave','bamboo','book','sit'];
+function head(m){
+  const mouth=m==='oops'?'<path d="M53 66Q60 61 67 66" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><path d="M92 40c3 5 5 8 0 11-5-3-3-6 0-11z" fill="#7EC8F0" stroke="#3a8fbf" stroke-width="1"/>'
+   :'<path d="M52 63Q60 72 68 63" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/>';
+  return '<circle cx="30" cy="26" r="11" fill="#2b2b2b"/><circle cx="90" cy="26" r="11" fill="#2b2b2b"/>'
+   +'<ellipse cx="60" cy="50" rx="34" ry="30" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>'
+   +'<ellipse cx="45" cy="48" rx="8" ry="11" transform="rotate(20 45 48)" fill="#2b2b2b"/><ellipse cx="75" cy="48" rx="8" ry="11" transform="rotate(-20 75 48)" fill="#2b2b2b"/>'
+   +'<circle cx="46" cy="47" r="3" fill="#fff"/><circle cx="74" cy="47" r="3" fill="#fff"/>'
+   +'<ellipse cx="60" cy="58" rx="5.5" ry="3.8" fill="#2b2b2b"/>'
+   +'<circle cx="34" cy="62" r="5" fill="#FFB3B3" opacity=".65"/><circle cx="86" cy="62" r="5" fill="#FFB3B3" opacity=".65"/>'+mouth;
+}
+function face(m){return '<svg viewBox="14 10 92 74" aria-hidden="true">'+head(m||'smile')+'</svg>';}
+function panda(kind){
+  const D='#2b2b2b';
+  const arm=(x,y,r)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="18" transform="rotate('+r+' '+x+' '+y+')" fill="'+D+'"/>';
+  let a1=arm(33,98,20),a2=arm(87,98,-20),prop='';
+  if(kind==='wave'){a2=arm(100,76,-42);}
+  if(kind==='bamboo'){a2=arm(89,92,-8);prop='<rect x="94" y="12" width="9" height="112" rx="3" fill="#7CC468" stroke="#3E8E3F" stroke-width="2"/><path d="M94 44h9M94 82h9" stroke="#3E8E3F" stroke-width="3"/><path d="M103 28c12-6 22-1 24 7-11 5-20 1-24-7zM94 60c-12-6-21-1-23 7 11 5 20 1 23-7z" fill="#9AD67F" stroke="#3E8E3F" stroke-width="1.5"/>';}
+  if(kind==='book'){prop='<rect x="38" y="94" width="44" height="30" rx="4" fill="#8CCB6B" stroke="#33692B" stroke-width="2.5"/><path d="M60 94v30" stroke="#33692B" stroke-width="2.5"/>';}
+  return '<svg viewBox="0 0 132 138" aria-hidden="true"><ellipse cx="42" cy="126" rx="14" ry="9" fill="'+D+'"/><ellipse cx="78" cy="126" rx="14" ry="9" fill="'+D+'"/>'
+   +'<ellipse cx="60" cy="98" rx="32" ry="28" fill="#fff" stroke="'+D+'" stroke-width="3"/>'+prop+a1+a2+head('smile')+'</svg>';
+}
+function bambooSVG(){
+  let g='';const xs=[22,62,98],ws=[15,13,11];
+  xs.forEach((x,k)=>{
+    g+='<rect x="'+x+'" y="0" width="'+ws[k]+'" height="800" fill="#8CC66E" stroke="#4A8B3F" stroke-width="2"/>';
+    g+='<rect x="'+(x+3)+'" y="0" width="3" height="800" fill="#B7E09B" opacity=".7"/>';
+    for(let y=70+k*40;y<800;y+=110){
+      g+='<rect x="'+(x-2)+'" y="'+y+'" width="'+(ws[k]+4)+'" height="7" rx="3" fill="#4A8B3F"/>';
+      const dir=((y/110|0)+k)%2?1:-1, bx=x+ws[k]/2;
+      g+='<path d="M'+bx+' '+y+'c'+(dir*22)+' -6 '+(dir*38)+' 4 '+(dir*44)+' 18c'+(dir*-24)+' 4 '+(dir*-38)+' -4 '+(dir*-44)+' -18z" fill="#6FB24F" stroke="#3E8E3F" stroke-width="1.5"/>';
+    }
+  });
+  return '<svg viewBox="0 0 130 800" preserveAspectRatio="xMinYMin slice" aria-hidden="true">'+g+'</svg>';
+}
+function initStickers(){
+  $('#hlogo').innerHTML=face('smile');
+  const pd=(st,k)=>'<span class="pd" style="'+st+'">'+panda(k)+'</span>';
+  $('#stk').innerHTML='<span class="bl">'+bambooSVG()+'</span><span class="br">'+bambooSVG()+'</span>'
+   +pd('left:1.5%;bottom:58px;width:104px','wave')+pd('right:1.5%;bottom:58px;width:104px','sit')
+   +pd('left:30%;bottom:46px;width:78px;opacity:.55','book')+pd('right:34%;bottom:46px;width:78px;opacity:.55','bamboo');
+}
+const PASS=[
+{tab:"第一篇",name:"Bài đọc 1",title:"大卫喝多了",sub:"David uống nhiều rượu",
+ lines:["大卫/昨天/晚上/参加/了/一个/中国/朋友/的/聚会，/他们/非常/热情，/不停/地/给/他/倒酒，/结果/他/喝/了/半斤/白酒，/醉/了，/也/吐/了。/第二天/玛丽/发现/他/没/去/上课，/脸色/不/好。/大卫/说/是/因为/喝多/了/酒，/头/很/疼。/玛丽/让/他/好好儿/休息，/也/帮/他/向/老师/请一天假。"],
+ vi:["Tối qua David tham dự buổi tụ họp của một người bạn Trung Quốc. Mọi người rất nhiệt tình, liên tục rót rượu cho anh ấy, kết quả là anh uống nửa cân rượu trắng, say rồi còn nôn nữa. Hôm sau Mary phát hiện anh ấy không đi học, sắc mặt không tốt. David nói là do uống nhiều rượu nên rất đau đầu. Mary bảo anh nghỉ ngơi cho tử tế, và cũng giúp anh xin thầy/cô cho nghỉ một ngày."],
+ vocab:[["参加...聚会","cānjiā… jùhuì","tham gia buổi tụ họp"],["热情","rèqíng","nhiệt tình"],["不停","bùtíng","không ngừng"],["倒酒","dàojiǔ","rót rượu"],["醉","zuì","say"],["吐","tù","nôn, ói"],["脸色","liǎnsè","sắc mặt"],["头疼","tóuténg","đau đầu"],["好好儿","hǎohāor","cho tử tế, cho thật tốt"],["向...请假","xiàng… qǐngjià","xin nghỉ với (ai)"]],
+ ex:[{type:"tf",title:"判断正误 · Đúng hay sai?",items:[
+  ["大卫/参加/了/一个/越南/朋友/的/聚会。","F","Là bạn Trung Quốc (中国朋友), không phải bạn Việt Nam."],
+  ["大卫/喝/了/一斤/白酒，/结果/吐/了。","F","Anh ấy uống nửa cân (半斤), không phải một cân."],
+  ["大卫/第二天/没有/去/上课。","T","Hôm sau Mary phát hiện anh ấy không đi học (他没去上课)."],
+  ["大卫/感到/头疼/因为/他/熬夜/了。","F","Anh đau đầu vì uống nhiều rượu (喝多了酒), không phải vì thức khuya."],
+  ["玛丽/向/老师/请一天假。","T","Mary giúp anh ấy xin thầy/cô cho nghỉ một ngày (帮他向老师请一天假)."]]}]},
+{tab:"第二篇",name:"Bài đọc 2",title:"大卫感冒了",sub:"David bị cảm",
+ lines:["大卫/今天/不能/来/上课，/他/感冒/了，/头疼、/发烧，/还/有点儿/咳嗽。/因为/前天/大卫/去/看/了/一场/足球/比赛，/回来/的/时候/下/了/一场/大雨，/但/他/没/带/伞，/所以/感冒/了。/大卫/去/医院/看病/了，/大夫/给/他/开了药，/也/打了一针，/还/让/他/最好/休息/一天。/为了/请假，/大卫/还/写了/一张/请假条，/希望/老师/[B]。"],
+ vi:["Hôm nay David không thể đến lớp, anh bị cảm, đau đầu, sốt, còn hơi ho. Vì hôm kia David đi xem một trận bóng đá, lúc về trời đổ mưa lớn nhưng anh không mang ô nên bị cảm. David đã đến bệnh viện khám, bác sĩ kê thuốc, tiêm cho một mũi, còn dặn tốt nhất nên nghỉ một ngày. Để xin nghỉ, David còn viết một tờ đơn xin nghỉ, hy vọng thầy/cô phê chuẩn."],
+ vocab:[["感冒","gǎnmào","cảm (cúm)"],["发烧","fāshāo","sốt"],["咳嗽","késou","ho"],["一场足球比赛","yì chǎng zúqiú bǐsài","một trận bóng đá"],["...的时候","…de shíhou","khi, lúc…"],["带伞","dài sǎn","mang ô"],["开药","kāi yào","kê thuốc"],["打针","dǎ zhēn","tiêm"],["最好","zuìhǎo","tốt nhất là"],["为了...","wèile…","để…"],["请假条","qǐngjià tiáo","đơn xin nghỉ"],["希望","xīwàng","hy vọng"],["批准","pīzhǔn","phê chuẩn, đồng ý"]],
+ ex:[{type:"blank",title:"选词填空 · Chọn từ điền vào chỗ trống: 希望老师 ____",answer:"批准",opts:[["批准","pīzhǔn","phê chuẩn, đồng ý"],["批评","pīpíng","phê bình, chê trách"],["评论","pínglùn","bình luận"]],exp:"Xin nghỉ thì hy vọng thầy/cô phê chuẩn (批准)."},
+  {type:"qa",title:"回答问题 · Trả lời câu hỏi",items:[
+   ["大卫/今天/为什么/不能/来/上课？","他/感冒/了，/头疼、/发烧，/还/有点儿/咳嗽。","Anh ấy bị cảm, đau đầu, sốt và hơi ho."],
+   ["大卫/为什么/得/了/感冒？","因为/前天/他/去/看/了/一场/足球/比赛，/回来/的/时候/下/了/一场/大雨，/他/没/带/伞。","Vì hôm kia đi xem bóng đá, lúc về gặp mưa lớn mà không mang ô."],
+   ["大卫/去/医院/后，/医生/给/他/做/了/什么？","大夫/给/他/开了药，/也/打了一针。","Bác sĩ kê thuốc và tiêm cho anh ấy một mũi."],
+   ["大卫/向/谁/请假？","老师。","Xin nghỉ với thầy/cô giáo."],
+   ["大卫/请/了/几天/假？","一天。","Xin nghỉ một ngày."]]}]},
+{tab:"第三篇",name:"Bài đọc 3",title:"玛丽迟到了",sub:"Mary đến muộn · Hội thoại",dlg:true,
+ lines:["玛丽：/对不起，/我/迟到/了。","张红：/没关系。/路上/堵车/了/吗？","玛丽：/没有。/我/的/自行车/坏/了，/轮胎/破/了，/真/倒霉。/你/等/我/多长时间/了？","张红：/我/等/了/大概/三十/分钟/吧，/没关系。","玛丽：/着急/了/吗？/真/对不起。","张红：/没事儿。/对了，/你/用/汉语/写/的/作文/真/不错。","玛丽：/谢谢！/不过，/我/的/口语/还/不行。","张红：/我/看/挺/好/的。/你/学/了/多长时间/汉语/了？","玛丽：/我/从/初中/开始/学习，/已经/学/了/十年/了。","张红：/下学期/你/还/在/北京/学习/吗？","玛丽：/当然啦，/我/打算/在/北京/学习/两年/呢。"],
+ vi:["Mary: Xin lỗi, mình đến muộn rồi.","Trương Hồng: Không sao. Trên đường bị tắc xe à?","Mary: Không. Xe đạp của mình hỏng, lốp bị thủng, xui thật. Cậu đợi mình bao lâu rồi?","Trương Hồng: Mình đợi khoảng ba mươi phút thôi, không sao.","Mary: Cậu có sốt ruột không? Thật sự xin lỗi.","Trương Hồng: Không sao. À này, bài văn bạn viết bằng tiếng Trung rất khá đấy.","Mary: Cảm ơn! Nhưng khẩu ngữ của mình vẫn chưa ổn.","Trương Hồng: Mình thấy khá tốt mà. Bạn học tiếng Trung được bao lâu rồi?","Mary: Mình bắt đầu học từ hồi cấp hai, đã học mười năm rồi.","Trương Hồng: Học kỳ sau bạn vẫn học ở Bắc Kinh chứ?","Mary: Đương nhiên rồi, mình dự định học ở Bắc Kinh hai năm nữa đấy."],
+ vocab:[["迟到","chídào","đến muộn"],["堵车","dǔchē","tắc đường"],["轮胎","lúntāi","lốp xe"],["破","pò","rách, thủng"],["倒霉","dǎoméi","xui xẻo"],["大概","dàgài","khoảng, đại khái"],["着急","zháojí","sốt ruột"],["初中","chūzhōng","trung học cơ sở"],["下学期","xiàxuéqī","học kỳ sau"]],
+ ex:[{type:"mc",title:"根据对话，选择正确答案 · Chọn đáp án đúng theo hội thoại",items:[
+  ["玛丽/为什么/迟到？",[["路上堵车","lùshang dǔchē","tắc đường trên đường"],["自行车坏了","zìxíngchē huài le","xe đạp bị hỏng"],["睡过头了","shuì guòtóu le","ngủ quên"]],1],
+  ["张红/等/了/玛丽/多长时间？",[["一个半小时","yí ge bàn xiǎoshí","một tiếng rưỡi"],["一个小时","yí ge xiǎoshí","một tiếng"],["半个小时","bàn ge xiǎoshí","nửa tiếng (= 30 phút)"]],2],
+  ["张红/觉得/玛丽/写/的/汉语/作文/怎么样？",[["很差","hěn chà","rất tệ"],["很好","hěn hǎo","rất tốt"],["一般","yìbān","bình thường"]],1],
+  ["玛丽/学/汉语/多久/了？",[["半年","bàn nián","nửa năm"],["十年","shí nián","mười năm"],["七年","qī nián","bảy năm"]],1],
+  ["玛丽/下学期/打算/在/哪里/学习？",[["北京","Běijīng","Bắc Kinh"],["美国","Měiguó","Mỹ"],["英国","Yīngguó","Anh"]],0]]}]},
+{tab:"第四篇",name:"Bài đọc 4",title:"小美的生日聚会",sub:"Tiệc sinh nhật của Tiểu Mỹ",
+ lines:["李军/给/张红/打电话，/告诉/他/今天/是/小美/的/二十三岁/生日，/他们/宿舍/正在/聚会。/他们/做/了/很多/好吃/的/菜，/还有/蛋糕/和/葡萄酒。/小美/想/请/张红/来/她/家/玩。/吃完/饭/后/他们/还/打算/去/唱卡拉OK。/可是/张红/说/他/刚/打球/回来，/已经/去/食堂/吃/饺子/了，/他/想/早点/休息，/因为/明天/早上/他/还/要/跟/朋友/去/美术馆/看/展览。/李军/也/想/跟/他/一起/去。/他们/约好/明天/八点半/在/宿舍/门口/见面。"],
+ vi:["Lý Quân gọi điện cho Trương Hồng, nói với anh ấy hôm nay là sinh nhật 23 tuổi của Tiểu Mỹ, ký túc xá của họ đang liên hoan. Họ nấu rất nhiều món ngon, còn có bánh kem và rượu vang. Tiểu Mỹ muốn mời Trương Hồng đến nhà cô ấy chơi. Ăn cơm xong họ còn định đi hát karaoke. Nhưng Trương Hồng nói anh vừa đi chơi bóng về, đã đến nhà ăn ăn sủi cảo rồi, anh muốn nghỉ sớm vì sáng mai còn cùng bạn đi bảo tàng mỹ thuật xem triển lãm. Lý Quân cũng muốn đi cùng anh. Họ hẹn nhau 8 giờ rưỡi sáng mai gặp ở cổng ký túc xá."],
+ vocab:[["聚会","jùhuì","buổi tụ họp"],["蛋糕","dàngāo","bánh kem"],["葡萄酒","pútaojiǔ","rượu vang"],["唱卡拉OK","chàng kǎlā OK","hát karaoke"],["刚","gāng","vừa mới"],["打球","dǎ qiú","chơi bóng"],["美术馆","měishùguǎn","bảo tàng mỹ thuật"],["展览","zhǎnlǎn","triển lãm"],["约","yuē","hẹn"],["门口","ménkǒu","cửa, cổng"],["见面","jiànmiàn","gặp mặt"]],
+ ex:[{type:"tf",title:"判断正误 · Đúng hay sai?",items:[
+  ["今天/是/李军/的/二十三岁/生日。","F","Hôm nay là sinh nhật 23 tuổi của Tiểu Mỹ (小美), không phải của Lý Quân."],
+  ["张红/已经/去/了/食堂/吃/了/饺子。","T","Trương Hồng nói anh đã đến nhà ăn ăn sủi cảo rồi."],
+  ["李军/跟/张红/今天/晚上/去/唱卡拉OK。","F","Trương Hồng vừa chơi bóng về, muốn nghỉ sớm nên không đi hát karaoke."],
+  ["张红/今天/晚上/打算/跟/朋友/去/看/展览。","F","Đi xem triển lãm là sáng mai (明天早上), không phải tối nay."],
+  ["明天/早上/八点半/张红/跟/李军/去/美术馆/看/电影。","F","Họ đi xem triển lãm (展览), không phải xem phim (电影)."]]}]}
+];
+/*ENDDATA*/
+
+const $=s=>document.querySelector(s);
+function seg(s){
+  return s.split('/').map(t=>{
+    if(t.indexOf('[B]')===0) return '<span class="blank" id="blank">　</span>'+t.slice(3);
+    const m=t.match(/^(.*?)([，。？！、：；]*)$/), w=m[1], p=m[2];
+    let h='';
+    if(w){const e=L[w]; h+='<ruby class="t" data-w="'+w+'"><span class="hz">'+w+'</span><rt>'+(e?e[0]:'')+'</rt></ruby>';}
+    return h+p;
+  }).join('');
+}
+function plain(s){return s.replace(/\//g,'').replace('[B]','批准');}
+
+/* Khung từ */
+let cur=0, speaking=false;
+function say(txt,rate){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='zh-CN';u.rate=rate||.85;speechSynthesis.speak(u);}catch(e){}
+}
+function place(el){
+  const p=$('#wp'), r=el.getClientRects()[0]||el.getBoundingClientRect();
+  const w=p.offsetWidth,h=p.offsetHeight,cx=r.left+r.width/2;
+  let left=Math.max(8,Math.min(cx-w/2,innerWidth-w-8));
+  let top=r.bottom+14,up=false;
+  if(top+h>innerHeight-8){top=r.top-h-14;up=true;}
+  p.classList.toggle('up',up);
+  p.style.left=left+'px';p.style.top=Math.max(8,top)+'px';
+  p.style.setProperty('--ax',Math.max(18,Math.min(cx-left,w-18))+'px');
+}
+function openWord(w,el){
+  const e=L[w]; if(!e) return;
+  document.querySelectorAll('.t.sel').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  $('#wh').textContent=w; $('#wpy').textContent=e[0]; $('#wvi').textContent=e[1];
+  $('#wp').dataset.w=w;
+  place(el);
+  $('#wp').classList.add('on');
+}
+function closeWord(){
+  $('#wp').classList.remove('on');
+  document.querySelectorAll('.t.sel').forEach(x=>x.classList.remove('sel'));
+}
+$('#main').addEventListener('scroll',()=>{const s=document.querySelector('.t.sel');if(s&&$('#wp').classList.contains('on'))place(s);});
+window.addEventListener('resize',closeWord);
+
+/* Dựng bài tập */
+function exHTML(i,j){
+  const ex=PASS[i].ex[j]; let h='<div class="ex" data-i="'+i+'" data-j="'+j+'" data-type="'+ex.type+'"><h3><span class="fi">'+face('smile')+'</span>'+ex.title+'</h3>';
+  if(ex.type!=='qa') h+='<div class="bar"><span class="score">Đúng: 0/'+(ex.items?ex.items.length:1)+'</span><button class="rv" data-act="reset">Làm lại</button></div>';
+  if(ex.type==='tf'){
+    ex.items.forEach((it,k)=>{
+      h+='<div class="it" data-k="'+k+'"><div class="q"><b>'+(k+1)+'.</b> '+seg(it[0])+'</div><div class="opts"><button class="opt" data-v="T">对 · Đúng</button><button class="opt" data-v="F">错 · Sai</button></div><div class="ans"></div></div>';
+    });
+  }else if(ex.type==='mc'){
+    ex.items.forEach((it,k)=>{
+      h+='<div class="it" data-k="'+k+'"><div class="q"><b>'+(k+1)+'.</b> '+seg(it[0])+'</div><div class="opts">';
+      it[1].forEach((o,n)=>{h+='<button class="opt" data-v="'+n+'">'+'ABC'[n]+'. '+o[0]+'<div class="ps"><i>'+o[1]+'</i> · '+o[2]+'</div></button>';});
+      h+='</div><div class="ans"></div></div>';
+    });
+  }else if(ex.type==='blank'){
+    h+='<div class="it" data-k="0"><div class="opts">';
+    ex.opts.forEach((o,n)=>{h+='<button class="opt" data-v="'+o[0]+'">'+o[0]+'<div class="ps"><i>'+o[1]+'</i> · '+o[2]+'</div></button>';});
+    h+='</div><div class="ans"></div></div>';
+  }else if(ex.type==='qa'){
+    ex.items.forEach((it,k)=>{
+      h+='<div class="it" data-k="'+k+'"><div class="q"><b>'+(k+1)+'.</b> '+seg(it[0])+'</div><button class="rv" data-act="rev">Xem đáp án</button><div class="ans"><div class="a">'+seg(it[1])+'</div><div class="v">'+it[2]+'</div></div></div>';
+    });
+  }
+  return h+'</div>';
+}
+function paneHTML(i){
+  const P=PASS[i];
+  let h='<h2><span class="st">'+panda(KINDS[i])+'</span>'+P.title+'<small>'+P.name+' · '+P.sub+'</small></h2>';
+  h+='<p class="hint">💡 Bấm vào từng chữ Hán trong bài để xem <b>pinyin</b> và <b>nghĩa</b>.</p>';
+  h+='<div class="tb"><button class="btn btn-py" data-act="py">Hiện pinyin cả bài</button><button class="btn alt btn-tr" data-act="tr">Xem bản dịch</button><button class="btn alt" data-act="read">🔊 Nghe đọc cả bài</button></div>';
+  h+='<div class="box pass'+(P.dlg?' dlg':'')+'"><span class="corner">'+panda(KINDS[(i+1)%4])+'</span>'+P.lines.map(l=>'<p class="ln">'+seg(l)+'</p>').join('')+'</div>';
+  h+='<div class="box trans"><h3>Bản dịch tiếng Việt</h3>'+P.vi.map(v=>'<p>'+v+'</p>').join('')+'</div>';
+  h+='<h3><span class="fi">'+face('smile')+'</span>[生词] Từ mới</h3><div class="vgrid">'+P.vocab.map(v=>'<div class="vc"><div class="z">'+v[0]+'</div><div class="p">'+v[1]+'</div><div class="v">'+v[2]+'</div></div>').join('')+'</div>';
+  P.ex.forEach((e,j)=>{h+=exHTML(i,j);});
+  return h;
+}
+function renderPane(i){$('#p'+i).innerHTML=paneHTML(i);}
+
+/* Khởi tạo */
+function init(){
+  $('#tabs').innerHTML=PASS.map((P,i)=>'<button data-tab="'+i+'"><span class="stt">'+face('smile')+'</span><span class="han">'+P.tab+'</span> '+P.name+'</button>').join('');
+  $('#main').innerHTML=PASS.map((P,i)=>'<section class="pane" id="p'+i+'"></section>').join('');
+  PASS.forEach((P,i)=>renderPane(i));
+  go(0);
+}
+function go(i){
+  cur=(i+PASS.length)%PASS.length;
+  document.querySelectorAll('.pane').forEach((p,k)=>p.classList.toggle('on',k===cur));
+  document.querySelectorAll('#tabs button').forEach((b,k)=>b.classList.toggle('on',k===cur));
+  $('#main').scrollTop=0; closeWord();
+  try{speechSynthesis.cancel();}catch(e){}
+}
+
+/* Chấm bài */
+function updScore(exEl){
+  const n=exEl.querySelectorAll('.it.done.right').length, tot=exEl.querySelectorAll('.it').length;
+  const s=exEl.querySelector('.score'); if(s) s.textContent='Đúng: '+n+'/'+tot;
+}
+function showAns(it,ok,html){
+  it.classList.add('done'); if(ok) it.classList.add('right');
+  const a=it.querySelector('.ans'); a.innerHTML='<span class="fb">'+face(ok?'smile':'oops')+'</span>'+(ok?'<b>Chính xác!</b> ':'<b>Chưa đúng, cố lên!</b> ')+html;
+  a.classList.add('show',ok?'good':'badc');
+}
+document.addEventListener('click',ev=>{
+  const t=ev.target;
+  const tok=t.closest('.t');
+  if(!tok&&!t.closest('#wp')) closeWord();
+  if(tok){
+    const w=tok.dataset.w;
+    if($('#wp').classList.contains('on')&&$('#wp').dataset.w===w&&tok.classList.contains('sel')){closeWord();return;}
+    openWord(w,tok); say(w,.8); return;
+  }
+  if(t.closest('#wcl')){closeWord();return;}
+  if(t.closest('#wsp')){say($('#wh').textContent,.8);return;}
+  const tb=t.closest('#tabs button'); if(tb){go(+tb.dataset.tab);return;}
+  const ac=t.closest('[data-act]');
+  if(ac){
+    const pane=ac.closest('.pane'); const act=ac.dataset.act;
+    if(act==='py'){closeWord();pane.classList.toggle('py');}
+    else if(act==='tr'){closeWord();pane.classList.toggle('tr');}
+    else if(act==='read'){
+      if(speaking){try{speechSynthesis.cancel();}catch(e){} speaking=false; ac.textContent='🔊 Nghe đọc cả bài';}
+      else{
+        const i=+pane.id.slice(1);
+        const txt=PASS[i].lines.map(plain).join(' ');
+        try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='zh-CN';u.rate=.8;u.onend=()=>{speaking=false;ac.textContent='🔊 Nghe đọc cả bài';};speechSynthesis.speak(u);speaking=true;ac.textContent='⏹ Dừng đọc';}catch(e){}
+      }
+    }
+    else if(act==='rev'){const a=ac.parentElement.querySelector('.ans');a.classList.toggle('show');ac.textContent=a.classList.contains('show')?'Ẩn đáp án':'Xem đáp án';}
+    else if(act==='reset'){renderPane(+pane.id.slice(1));}
+    return;
+  }
+  const opt=t.closest('.opt');
+  if(opt){
+    const it=opt.closest('.it'); if(!it||it.classList.contains('done')) return;
+    const exEl=it.closest('.ex'); const i=+exEl.dataset.i,j=+exEl.dataset.j,k=+it.dataset.k;
+    const ex=PASS[i].ex[j]; const v=opt.dataset.v;
+    if(ex.type==='tf'){
+      const item=ex.items[k]; const ok=(v===item[1]);
+      opt.classList.add(ok?'ok':'bad');
+      if(!ok) it.querySelector('.opt[data-v="'+item[1]+'"]').classList.add('ok');
+      showAns(it,ok,'Đáp án: <b>'+(item[1]==='T'?'对 (Đúng)':'错 (Sai)')+'</b>. '+item[2]);
+    }else if(ex.type==='mc'){
+      const item=ex.items[k]; const right=item[2]; const ok=(+v===right);
+      opt.classList.add(ok?'ok':'bad');
+      if(!ok) it.querySelectorAll('.opt')[right].classList.add('ok');
+      showAns(it,ok,'Đáp án: <b>'+'ABC'[right]+'. '+item[1][right][0]+'</b> ('+item[1][right][2]+')');
+    }else if(ex.type==='blank'){
+      const ok=(v===ex.answer);
+      opt.classList.add(ok?'ok':'bad');
+      if(!ok) [...it.querySelectorAll('.opt')].find(b=>b.dataset.v===ex.answer).classList.add('ok');
+      showAns(it,ok,'Đáp án: <b>'+ex.answer+'</b>. '+ex.exp);
+      const bl=document.getElementById('blank'); if(bl) bl.outerHTML=seg(ex.answer);
+    }
+    updScore(exEl);
+    return;
+  }
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='ArrowRight') go(cur+1);
+  else if(ev.key==='ArrowLeft') go(cur-1);
+  else if(ev.key==='Escape') closeWord();
+});
+$('#fs').addEventListener('click',()=>{
+  try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){}
+});
+initStickers();
+init();
+</script>
+</body>
+</html>
